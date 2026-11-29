@@ -188,3 +188,6 @@ end, { desc = "Format Current File" })
 map("n", "<leader>gg", function()
     Snacks.lazygit()
 end, { desc = "Open LazyGit" })
+
+-- Neominimap
+vim.keymap.set("n", "<leader>m", "<cmd>Neominimap ToggleFocus<cr>", { desc = "Focus/Unfocus Minimap" })

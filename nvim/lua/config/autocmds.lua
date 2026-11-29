@@ -51,3 +51,26 @@ autocmd("BufWritePost", {
         require("lint").try_lint()
     end,
 })
+
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "neominimap",
+  callback = function(ev)
+    local opts = { buffer = ev.buf, silent = true }
+
+    -- 1. Mouse drag scrubbing
+    vim.keymap.set({ "n", "v" }, "<LeftDrag>", "<LeftMouse>", {
+      buffer = ev.buf,
+      remap = true,
+      silent = true,
+    })
+    vim.keymap.set("v", "<LeftRelease>", "<Esc>", opts)
+
+    -- 2. Fast keyboard scrubbing (5 minimap rows = ~20-40 lines of code)
+    vim.keymap.set("n", "J", "5j", opts)
+    vim.keymap.set("n", "K", "5k", opts)
+
+    -- 3. Quick exit back to your code
+    vim.keymap.set("n", "<CR>", "<cmd>Neominimap Unfocus<cr>", opts)
+    vim.keymap.set("n", "<Esc>", "<cmd>Neominimap Unfocus<cr>", opts)
+  end,
+})
