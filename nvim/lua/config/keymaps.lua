@@ -1,5 +1,15 @@
 local map = vim.keymap.set
 
+-- Reopen Last Closed Buffer (Ctrl+Shift+T + <leader>bu backup)
+local function reopen_closed_buffer()
+    local last_file = table.remove(_G.closed_buffers or {})
+    if last_file then
+        vim.cmd("edit " .. vim.fn.fnameescape(last_file))
+    else
+        vim.notify("No recently closed tabs", vim.log.levels.INFO)
+    end
+end
+
 -- Modes
 --   normal mode       = "n"
 --   insert mode       = "i"
@@ -19,23 +29,11 @@ map("n", "<A-j>", "<C-w>j", { desc = "Go to Lower Window", silent = true })
 map("n", "<A-k>", "<C-w>k", { desc = "Go to Upper Window", silent = true })
 map("n", "<A-l>", "<C-w>l", { desc = "Go to Right Window", silent = true })
 
--- Window Resizing
--- Directional resizing (moves the border in the direction of the arrow)
-map("n", "<A-S-k>", function()
-  if vim.fn.winnr() == vim.fn.winnr("j") then vim.cmd("resize +2") else vim.cmd("resize -2") end
-end, { desc = "Resize Up" })
-
-map("n", "<A-S-j>", function()
-  if vim.fn.winnr() == vim.fn.winnr("j") then vim.cmd("resize -2") else vim.cmd("resize +2") end
-end, { desc = "Resize Down" })
-
-map("n", "<A-S-h>", function()
-  if vim.fn.winnr() == vim.fn.winnr("l") then vim.cmd("vertical resize +2") else vim.cmd("vertical resize -2") end
-end, { desc = "Resize Left" })
-
-map("n", "<A-S-l>", function()
-  if vim.fn.winnr() == vim.fn.winnr("l") then vim.cmd("vertical resize -2") else vim.cmd("vertical resize +2") end
-end, { desc = "Resize Right" })
+-- Directional Window Resizing (moves the border in the direction of the arrow)
+map("n", "<A-S-k>", function() if vim.fn.winnr() == vim.fn.winnr("j") then vim.cmd("resize +2") else vim.cmd("resize -2") end end, { desc = "Resize Up" })
+map("n", "<A-S-j>", function() if vim.fn.winnr() == vim.fn.winnr("j") then vim.cmd("resize -2") else vim.cmd("resize +2") end end, { desc = "Resize Down" })
+map("n", "<A-S-h>", function() if vim.fn.winnr() == vim.fn.winnr("l") then vim.cmd("vertical resize +2") else vim.cmd("vertical resize -2") end end, { desc = "Resize Left" })
+map("n", "<A-S-l>", function() if vim.fn.winnr() == vim.fn.winnr("l") then vim.cmd("vertical resize -2") else vim.cmd("vertical resize +2") end end, { desc = "Resize Right" })
 
 -- Window Management
 map("n", "<leader>ws", "<cmd>split<CR>", { desc = "Split Window Below", })
@@ -45,31 +43,19 @@ map("n", "<leader>wo", "<cmd>only<CR>", { desc = "Close Other Windows", })
 map("n", "<leader>ww", "<C-w>w", { desc = "Cycle Windows", })
 map("n", "<leader>wr", "<C-w>r", { desc = "Rotate Windows", })
 
--- Buffer Management (<leader>b)
+-- Buffer Management
 map("n", "<leader>bn", "<cmd>enew<CR>", { desc = "New Empty Buffer" })
 map("n", "<leader>bw", function() Snacks.bufdelete() end, { desc = "Close Buffer" })
 map("n", "<leader>bd", function() Snacks.bufdelete() end, { desc = "Delete Buffer" })
 map("n", "<leader>ba", function() Snacks.bufdelete.all() end, { desc = "Delete All Buffers" })
 map("n", "<leader>bo", function() Snacks.bufdelete.other() end, { desc = "Delete All Other Buffers" })
 map("n", "<leader>bl", function() Snacks.picker.buffers() end, { desc = "List Buffers" })
-
--- Reopen Last Closed Buffer (Ctrl+Shift+T + <leader>bu backup)
-local function reopen_closed_buffer()
-    local last_file = table.remove(_G.closed_buffers or {})
-    if last_file then
-        vim.cmd("edit " .. vim.fn.fnameescape(last_file))
-    else
-        vim.notify("No recently closed tabs", vim.log.levels.INFO)
-    end
-end
-
 map("n", "<C-S-t>", reopen_closed_buffer, { desc = "Reopen Closed Buffer" })
 map("n", "<leader>bu", reopen_closed_buffer, { desc = "Undo Close Buffer" })
 
 -- Bufferline Navigation (Shift+H / Shift+L & Alt+1..9)
 map("n", "<S-l>", "<cmd>BufferLineCycleNext<CR>", { desc = "Move Right on Buffer line" })
 map("n", "<S-h>", "<cmd>BufferLineCyclePrev<CR>", { desc = "Move Left on Buffer line" })
-
 for i = 1, 9 do
     map("n", "<A-" .. i .. ">", "<cmd>BufferLineGoToBuffer " .. i .. "<CR>", { desc = "Go to Tab " .. i })
 end
@@ -146,29 +132,12 @@ map("n", "[c", function()
     return "<Ignore>"
 end, { expr = true, desc = "Previous Git Change" })
 
-map("n", "<leader>hs", function()
-    require("gitsigns").stage_hunk()
-end, { desc = "Stage Git Hunk" })
-
-map("n", "<leader>hu", function()
-    require("gitsigns").undo_stage_hunk()
-end, { desc = "Undo Stage Hunk" })
-
-map("n", "<leader>hr", function()
-    require("gitsigns").reset_hunk()
-end, { desc = "Reset Git Hunk" })
-
-map("n", "<leader>hp", function()
-    require("gitsigns").preview_hunk()
-end, { desc = "Preview Git Hunk" })
-
-map("n", "<leader>hb", function()
-    require("gitsigns").blame_line()
-end, { desc = "Git Blame Line" })
-
-map("n", "<leader>hd", function()
-    require("gitsigns").diffthis()
-end, { desc = "Git Diff" })
+map("n", "<leader>hs", function() require("gitsigns").stage_hunk() end, { desc = "Stage Git Hunk" })
+map("n", "<leader>hu", function() require("gitsigns").undo_stage_hunk() end, { desc = "Undo Stage Hunk" })
+map("n", "<leader>hr", function() require("gitsigns").reset_hunk() end, { desc = "Reset Git Hunk" })
+map("n", "<leader>hp", function() require("gitsigns").preview_hunk() end, { desc = "Preview Git Hunk" })
+map("n", "<leader>hb", function() require("gitsigns").blame_line() end, { desc = "Git Blame Line" })
+map("n", "<leader>hd", function() require("gitsigns").diffthis() end, { desc = "Git Diff" })
 
 -- Diagnostics
 map("n", "<leader>d", vim.diagnostic.open_float, { desc = "Show Line Diagnostics", })
@@ -177,17 +146,10 @@ map("n", "]d", function() vim.diagnostic.jump({ count = 1, float = true }) end, 
 map("n", "<leader>dl", vim.diagnostic.setloclist, { desc = "Diagnostic Location List", })
 
 -- Formatting
-map("n", "<leader>cf", function()
-    require("conform").format({
-        async = true,
-        lsp_format = "never",
-    })
-end, { desc = "Format Current File" })
+map("n", "<leader>cf", function() require("conform").format({ async = true, lsp_format = "never", }) end, { desc = "Format Current File" })
 
 -- LazyGit
-map("n", "<leader>gg", function()
-    Snacks.lazygit()
-end, { desc = "Open LazyGit" })
+map("n", "<leader>gg", function() Snacks.lazygit() end, { desc = "Open LazyGit" })
 
 -- Neominimap
 vim.keymap.set("n", "<leader>m", "<cmd>Neominimap ToggleFocus<cr>", { desc = "Focus/Unfocus Minimap" })

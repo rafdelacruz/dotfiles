@@ -35,6 +35,8 @@ opt.sidescrolloff = 8       -- Minimum number of screen columns to keep left/rig
 opt.showtabline = 1         -- Show tabline when there are at least two tabs
 opt.hidden = true
 opt.switchbuf = "usetab,newtab"
+opt.wrap = false
+opt.sidescrolloff = 36
 
 -- Undo & Backup Files
 opt.undofile = true         -- Save undo history to a file
