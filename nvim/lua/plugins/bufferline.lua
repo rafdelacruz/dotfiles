@@ -6,6 +6,10 @@ return {
             options = {
                 mode = "buffers",
                 separator_style = "thin",
+                indicator = {
+                    icon = "▎", -- Thick vertical accent bar on the left of the active tab
+                    style = "icon",
+                },
                 show_buffer_close_icons = true,
                 show_close_icon = false,
                 diagnostics = "nvim_lsp",
