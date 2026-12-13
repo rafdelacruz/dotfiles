@@ -101,8 +101,7 @@ map("n", "N", "Nzzzv", {silent = true })
 
 -- Snacks picker
 map("n", "<C-p>", function() Snacks.picker.files() end, { desc = "Find Files" })
-map("n", "<leader>fg", function() Snacks.picker.grep() end, { desc = "Live Grep" })
-map("n", "<leader>fb", function() Snacks.picker.buffers() end, { desc = "Find Buffers" })
+map("n", "<leader>f", function() Snacks.picker.grep() end, { desc = "Live Grep" })
 map("n", "<leader>e", function() Snacks.explorer() end, { desc = "File Explorer" })
 map("n", "<leader>;", function() Snacks.dashboard() end, { desc = "Dashboard" })
 map("n", "<leader>t", function() Snacks.terminal() end, { desc = "Toggle Terminal" })
@@ -150,6 +149,10 @@ map("n", "<leader>cf", function() require("conform").format({ async = true, lsp_
 
 -- LazyGit
 map("n", "<leader>gg", function() Snacks.lazygit() end, { desc = "Open LazyGit" })
+map("n", "<leader>gs", function() Snacks.picker.git_status() end,    { desc = "Git Status" })
+map("n", "<leader>gb", function() Snacks.picker.git_branches() end,  { desc = "Git Branches" })
+map("n", "<leader>gl", function() Snacks.picker.git_log() end,       { desc = "Git Log (Commits)" })
+map("n", "<leader>gf", function() Snacks.picker.git_log_file() end,  { desc = "Git File History" })
 
 -- Neominimap
 vim.keymap.set("n", "<leader>m", "<cmd>Neominimap ToggleFocus<cr>", { desc = "Focus/Unfocus Minimap" })
