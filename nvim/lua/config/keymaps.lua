@@ -36,12 +36,12 @@ map("n", "<A-S-h>", function() if vim.fn.winnr() == vim.fn.winnr("l") then vim.c
 map("n", "<A-S-l>", function() if vim.fn.winnr() == vim.fn.winnr("l") then vim.cmd("vertical resize -2") else vim.cmd("vertical resize +2") end end, { desc = "Resize Right" })
 
 -- Window Management
-map("n", "<leader>ws", "<cmd>split<CR>", { desc = "Split Window Below", })
-map("n", "<leader>wv", "<cmd>vsplit<CR>", { desc = "Split Window Right", })
-map("n", "<leader>wc", "<cmd>close<CR>", { desc = "Close Window", })
-map("n", "<leader>wo", "<cmd>only<CR>", { desc = "Close Other Windows", })
-map("n", "<leader>ww", "<C-w>w", { desc = "Cycle Windows", })
-map("n", "<leader>wr", "<C-w>r", { desc = "Rotate Windows", })
+map("n", "<leader>ss", "<cmd>split<CR>", { desc = "Split Window Below", })
+map("n", "<leader>sv", "<cmd>vsplit<CR>", { desc = "Split Window Right", })
+map("n", "<leader>sc", "<cmd>close<CR>", { desc = "Close Window", })
+map("n", "<leader>so", "<cmd>only<CR>", { desc = "Close Other Windows", })
+map("n", "<leader>sw", "<C-w>w", { desc = "Cycle Windows", })
+map("n", "<leader>sr", "<C-w>r", { desc = "Rotate Windows", })
 
 -- Buffer Management
 map("n", "<leader>bn", "<cmd>enew<CR>", { desc = "New Empty Buffer" })
