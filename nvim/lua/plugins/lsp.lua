@@ -46,10 +46,22 @@
             -- Blink completion capabilities
             local capabilities = require("blink.cmp").get_lsp_capabilities()
 
+            local clangd_capabilities = vim.deepcopy(capabilities)
+            clangd_capabilities.textDocument = clangd_capabilities.textDocument or {}
+            clangd_capabilities.textDocument.inactiveRegionsCapabilities = {
+                inactiveRegions = true,
+            }
+
             -- Apply capabilities to all LSP servers
             vim.lsp.config("*", {
                 capabilities = capabilities,
             })
+
+            -- clangd's inactive-region notification needs a custom Neovim renderer
+            vim.lsp.config("clangd", {
+                capabilities = clangd_capabilities
+            })
+            require("clangd-inactive").setup()
 
             vim.lsp.config("lua_ls", {
                 settings = {
